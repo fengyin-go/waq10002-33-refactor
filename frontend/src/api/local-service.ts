@@ -2,6 +2,7 @@ import { MODULE_BY_KEY } from '@/data/modules'
 import { allRows, listRows, resetRows, saveRows } from '@/data/local-store'
 import type { ActionResult, EntryRow, ModuleMeta, OverviewResult, PageResult } from '@/data/types'
 import { domainFor } from '@/domain'
+import { applyHandoff, OPERATION_TERM as TURNOVER_CONFIRM } from '@/domain/turnover'
 
 // 会写进数据的「往回走」动作：命中就把这条记录标成异常态，看板上能一眼看出来。
 const NEGATIVE_ACTIONS = ['撤回', '撤销', '作废', '拒绝', '驳回', '停用', '忽略', '下线', '回滚']
@@ -73,10 +74,25 @@ export function runAction(key: string, id: number, action: string): ActionResult
     pending: target !== lastStatus && target !== '已确认',
     abnormal: NEGATIVE_ACTIONS.some((verb) => action.startsWith(verb)),
   }
+  // 班组交接确认沿用交接单原有字段：写回本次实际转交的评估编号与还没办完的事项。
+  const handoff =
+    key === 'turnover' && action === TURNOVER_CONFIRM
+      ? applyHandoff(rows[index], listRows('corrosion'))
+      : null
+  if (handoff) {
+    updated.status = handoff.status
+    updated.pending = handoff.status !== '已确认'
+    Object.assign(updated, handoff.fields)
+  }
   const next = [...rows]
   next[index] = updated
   saveRows(key, next)
-  return { ok: true, message: `${meta.entity}已${action}，当前状态「${target}」` }
+  return {
+    ok: true,
+    message: handoff
+      ? handoff.message
+      : `${meta.entity}已${action}，当前状态「${target}」`,
+  }
 }
 
 export function resetModule(key: string): PageResult {

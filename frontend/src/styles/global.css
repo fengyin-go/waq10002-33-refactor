@@ -253,3 +253,155 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* ===== 工作台：台账 / 原单核对 ===== */
+.workbench-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.ledger-row {
+  cursor: pointer;
+}
+.ledger-row[data-selected="true"] {
+  background: #f0f6ef;
+}
+.ledger-row[data-selected="true"] td:first-child {
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+/* 附注列固定宽度与两行高度：无论附注长短，后续动作列都不会左右或上下移动。 */
+.cell-note {
+  display: inline-block;
+  width: 10em;
+  max-width: 10em;
+  height: 3.2em;
+  line-height: 1.6;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.record-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 12px;
+  cursor: pointer;
+}
+.record-card[data-selected="true"] {
+  border-color: var(--brand);
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+.record-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.record-card-head strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.record-code {
+  font: 600 12px/1.6 "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+.record-status {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+/* 附注预览固定两行高度：长附注不会把下方记录整体推走，完整附注在核对原单里查看。 */
+.record-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 3.4em;
+  line-height: 1.7;
+  margin: 8px 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--muted);
+}
+.record-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-start;
+}
+.record-detail {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 14px;
+  min-width: 0;
+}
+.record-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+.record-detail-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.record-detail-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.record-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 16px;
+  margin: 12px 0;
+}
+.record-fields dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.record-fields dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.detail-note {
+  grid-column: 1 / -1;
+}
+.detail-note dd {
+  white-space: pre-wrap;
+}
+.record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.action-receipt {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .page-actions {
+    width: 100%;
+  }
+}
+
